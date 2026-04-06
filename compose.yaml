@@ -1,0 +1,16 @@
+services:
+  codex-discord-bot:
+    build:
+      context: .
+    container_name: codex-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      WORKING_DIRECTORY: /workspace/project
+      SESSION_STORE_PATH: /app/.local-data/sessions.json
+      ATTACHMENT_STORAGE_DIR: /workspace/project/raw/discord-attachments
+    volumes:
+      - ${WORKING_DIRECTORY}:/workspace/project
+      - ./.local-data:/app/.local-data
+      - ${HOME}/.codex:/root/.codex
