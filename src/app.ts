@@ -25,6 +25,12 @@ export class CodexDiscordApp {
     }
 
     const session = await this.services.sessionManager.getOrCreateSession(message.channelKey);
+
+    if (isNewThreadCommand(message.content)) {
+      await this.services.sessionManager.resetThread(session);
+      return "Started a new Codex thread for this channel.";
+    }
+
     const result = await this.services.codexRunner.run({
       prompt: message.content,
       workingDirectory: this.services.workingDirectory,
@@ -41,4 +47,8 @@ export class CodexDiscordApp {
 
     return result.reply;
   }
+}
+
+function isNewThreadCommand(content: string): boolean {
+  return content.trim() === "/new";
 }

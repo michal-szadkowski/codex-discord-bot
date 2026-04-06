@@ -40,6 +40,17 @@ export class SessionManager {
     return nextSession;
   }
 
+  async resetThread(session: SessionBinding, now: Date = new Date()): Promise<SessionBinding> {
+    const nextSession: SessionBinding = {
+      ...session,
+      codexThreadId: null,
+      updatedAt: now.toISOString(),
+    };
+
+    await this.store.saveSession(nextSession);
+    return nextSession;
+  }
+
   async touchSession(session: SessionBinding, now: Date = new Date()): Promise<SessionBinding> {
     const nextSession: SessionBinding = {
       ...session,

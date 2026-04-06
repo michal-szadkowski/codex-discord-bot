@@ -11,6 +11,7 @@ https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 
 - forwards Discord messages to Codex without slash commands
 - keeps one daily Codex thread per Discord channel
+- supports `/new` to reset the current thread for the channel
 - lets Codex work directly against a mounted local directory
 - supports web search and link fetching through Codex
 - saves allowed Discord attachments locally and exposes them to Codex
